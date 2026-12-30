@@ -1,5 +1,8 @@
 # @avioweave/foundation
 
+<img src="icon.svg" width="72" height="72" alt="icon" align="right">
+
+
 Deterministic seeded hash, PRNG, noise, math, coordinate-wrapping and Voronoi primitives for the
 [AvioWeave](https://github.com/avioweave) family. Part of the AvioWeave family.
 
