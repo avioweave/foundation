@@ -1,6 +1,4 @@
-# @avioweave/foundation (working codename)
-
-> **Working codename — not yet confirmed by Lewis.**
+# @avioweave/foundation
 
 Deterministic seeded hash, PRNG, noise, math, coordinate-wrapping and Voronoi primitives for the
 [AvioWeave](https://github.com/avioweave) family. Part of the AvioWeave family.
