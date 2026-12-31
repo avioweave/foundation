@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AvioWeave Foundation demo</title>
+<meta name="description" content="Deterministic seeded hash, PRNG, noise, math and Voronoi primitives shared across AvioWeave -- live interactive demo of the real exported functions.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AvioWeave Foundation">
+<meta property="og:description" content="Deterministic seeded hash, PRNG, noise, math and Voronoi primitives shared across AvioWeave -- live interactive demo of the real exported functions.">
+<meta property="og:url" content="https://avioweave.github.io/foundation/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AvioWeave Foundation">
+<meta name="twitter:description" content="Deterministic seeded hash, PRNG, noise, math and Voronoi primitives shared across AvioWeave -- live interactive demo of the real exported functions.">
+<link rel="stylesheet" href="demo.css">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+</head>
+<body>
+<header>
+  <h1>AvioWeave Foundation <small>demo</small></h1>
+  <p class="lede">A math/noise utility library, not a visual asset -- this page calls its real exported
+    functions directly and draws the computed output. <a href="https://github.com/avioweave/foundation#readme">How to use it</a></p>
+</header>
+<main>
+  <figure class="view" id="view">
+    <canvas id="scene" width="640" height="480" tabindex="0" aria-label="Visualization of the selected function's computed output"></canvas>
+    <output id="stats" class="stats"></output>
+  </figure>
+  <aside class="side">
+    <fieldset class="grp">
+      <legend>Demo</legend>
+      <label>Module <select id="viewSel">
+        <option value="noise">Noise fields</option>
+        <option value="hash">Hash labels &amp; collisions</option>
+        <option value="math">Math helpers (graphs)</option>
+        <option value="prng">Seeded PRNG</option>
+        <option value="position">Position / GPS wrapping</option>
+        <option value="voronoi">Voronoi cells</option>
+      </select></label>
+    </fieldset>
+
+    <fieldset class="grp" id="grp-noise">
+      <legend>Noise</legend>
+      <label>Function <select id="noiseFn">
+        <option value="valueNoise2D">valueNoise2D</option>
+        <option value="signedValueNoise2D">signedValueNoise2D</option>
+        <option value="octaveNoise2D">octaveNoise2D (fBm)</option>
+        <option value="signedFbmNoise2D">signedFbmNoise2D</option>
+        <option value="turbulenceNoise2D">turbulenceNoise2D</option>
+        <option value="billowNoise2D">billowNoise2D</option>
+        <option value="ridgedNoise2D">ridgedNoise2D</option>
+        <option value="domainWarpNoise2D">domainWarpNoise2D</option>
+        <option value="tileableValueNoise2D">tileableValueNoise2D</option>
+      </select></label>
+      <label>Seed <input type="number" id="noiseSeed" value="7" min="0" step="1"></label>
+      <label>Scale <input type="range" id="noiseScale" min="4" max="120" step="1" value="32"> <span id="noiseScaleOut"></span></label>
+      <label>Octaves <input type="range" id="noiseOctaves" min="1" max="8" step="1" value="4"> <span id="noiseOctavesOut"></span></label>
+      <label class="row"><button type="button" id="noiseRandomize">Randomize seed</button></label>
+    </fieldset>
+
+    <fieldset class="grp" id="grp-hash">
+      <legend>Hash labels</legend>
+      <label>Labels <input type="text" id="hashLabels" value="tree,plant,boulder,surface,building,cloud"></label>
+      <label>Grid <input type="range" id="hashGrid" min="32" max="256" step="8" value="128"> <span id="hashGridOut"></span></label>
+      <label class="row"><button type="button" id="hashRun">Run collision test</button></label>
+    </fieldset>
+
+    <fieldset class="grp" id="grp-prng">
+      <legend>PRNG</legend>
+      <label>Seed <input type="number" id="prngSeed" value="42" min="0" step="1"></label>
+      <label>Samples <input type="range" id="prngSamples" min="500" max="20000" step="500" value="5000"> <span id="prngSamplesOut"></span></label>
+      <label class="row"><button type="button" id="prngRandomize">Randomize seed</button></label>
+    </fieldset>
+
+    <fieldset class="grp" id="grp-voronoi">
+      <legend>Voronoi</legend>
+      <label>Sites <input type="range" id="vorSites" min="4" max="60" step="1" value="18"> <span id="vorSitesOut"></span></label>
+      <label>Seed <input type="number" id="vorSeed" value="3" min="0" step="1"></label>
+      <label>Relax <input type="range" id="vorRelax" min="0" max="5" step="1" value="0"> <span id="vorRelaxOut"></span></label>
+      <label class="row"><button type="button" id="vorRandomize">Randomize seed</button></label>
+    </fieldset>
+
+    <pre id="specOut" class="spec" aria-live="polite"></pre>
+  </aside>
+</main>
+<script type="module" src="demo.js"></script>
+</body>
+</html>

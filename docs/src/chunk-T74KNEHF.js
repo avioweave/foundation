@@ -1,0 +1,10 @@
+// src/constants.ts
+var CHUNK_SIZE = 32;
+var UINT32_GOLDEN_RATIO = 2654435769;
+var UINT32_RANGE = 4294967296;
+
+export {
+  CHUNK_SIZE,
+  UINT32_GOLDEN_RATIO,
+  UINT32_RANGE
+};
