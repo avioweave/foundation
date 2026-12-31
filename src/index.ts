@@ -53,5 +53,14 @@ export {
   wrapWorldCoordinate,
 } from './position/core.ts';
 export { createRandom } from './prng/core.ts';
+export { planScatter } from './scatter/core.ts';
+export type {
+  CircleExclusionZone,
+  ExclusionZone,
+  PolygonExclusionZone,
+  ScatterBounds,
+  ScatterOptions,
+  ScatterPlacement,
+} from './scatter/types.ts';
 export { relaxVoronoiSites, voronoiCells, voronoiSiteIndexAt } from './voronoi/core.ts';
 export type { VoronoiBounds, VoronoiCell, VoronoiPoint } from './voronoi/core.ts';

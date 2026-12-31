@@ -90,6 +90,47 @@ sweep test runs the same extreme-value matrix.
   no established AvioWeave benchmarking convention yet to fold them into. Worth revisiting once
   there's a real performance budget to guard.
 
+## Scatter / placement engine
+
+`scatter.ts` is a generic, framework-agnostic (no three.js) object-placement engine for every
+AvioWeave terrain/vegetation/scatter repo, promoted from `avioweave/boulders`' `planBoulders()` —
+the best-formed version of this logic that existed in the family. It samples candidates over a
+bounds rectangle (a world-anchored grid, or a seeded Poisson-disc variant), filters by inclusive
+elevation band and slope range (rise/run, central-difference estimate — the exact math
+`planBoulders()` used), rejects anything inside a circle/polygon exclusion zone, and derives
+per-candidate density keep/skip, position jitter, scale and rotation entirely from this package's
+own seeded hash (no second RNG). Output is plain data, no mesh/three.js objects — consumers own
+turning candidates into geometry.
+
+```ts
+import { planScatter } from '@avioweave/foundation';
+// or a focused entry point:
+import { planScatter } from '@avioweave/foundation/scatter';
+
+const placements = planScatter({
+  bounds: { minX: 0, maxX: 200, minZ: 0, maxZ: 200 }, // upper edges exclusive
+  spacing: 4, // world units; also the Poisson-disc minDistance in 'poisson' mode
+  sampleHeight: (x, z) => terrainHeight(x, z), // must tolerate samples beyond bounds
+  seed: 1337, // same seed + same inputs => identical output
+  elevationBand: [50, 400], // optional; default unbounded
+  slopeRange: [0.2, 1.2], // optional; default [0, Infinity]
+  exclusionZones: [
+    { type: 'circle', x: 100, z: 80, radius: 15 }, // e.g. keep clear of a building
+    { type: 'polygon', points: [{ x: 0, z: 0 }, { x: 40, z: 0 }, { x: 40, z: 20 }, { x: 0, z: 20 }] },
+  ],
+  density: 0.6, // optional; per-candidate keep probability, default 1
+  jitter: 1.5, // optional; max world-unit position jitter per axis, default 0
+  scaleRange: [0.5, 1.4], // optional; default [1, 1]
+  rotationJitter: true, // optional; randomize rotationY in [0, 2*PI), default true
+});
+// placements: { x, y, z, rotationY, scale, seed }[] — turn each into a mesh/instance yourself.
+```
+
+Grid mode preserves world-anchored placements across a bounds split (tiling a large terrain into
+chunks does not change what each cell produces), matching `planBoulders()`'s own contract. `mode:
+'poisson'` trades that exact grid-tiling guarantee for a less regular, still fully deterministic
+scatter pattern at modest candidate counts.
+
 ## Determinism contract
 
 Carried over verbatim from upstream, because it is the entire reason this package exists: **for the
@@ -106,7 +147,7 @@ npm install @avioweave/foundation
 ```
 
 ```ts
-import { createRandom, hash2D, valueNoise2D, toGps, voronoiCells } from '@avioweave/foundation';
+import { createRandom, hash2D, planScatter, valueNoise2D, toGps, voronoiCells } from '@avioweave/foundation';
 // or a focused entry point:
 import { hash2D } from '@avioweave/foundation/hash';
 ```

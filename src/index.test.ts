@@ -6,6 +6,7 @@ import { wrapRadians } from './math/core.ts';
 import { valueNoise2D } from './noise/core.ts';
 import { toGps } from './position/core.ts';
 import { createRandom } from './prng/core.ts';
+import { planScatter } from './scatter/core.ts';
 import { voronoiCells } from './voronoi/core.ts';
 
 describe('index', () => {
@@ -16,6 +17,7 @@ describe('index', () => {
     expect(root.valueNoise2D).toBe(valueNoise2D);
     expect(root.toGps).toBe(toGps);
     expect(root.createRandom).toBe(createRandom);
+    expect(root.planScatter).toBe(planScatter);
     expect(root.voronoiCells).toBe(voronoiCells);
   });
 });
