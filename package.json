@@ -62,6 +62,7 @@
     }
   },
   "scripts": {
+    "prepare": "npm run build",
     "build": "tsup src/index.ts src/hash/index.ts src/math/index.ts src/noise/index.ts src/position/index.ts src/prng/index.ts src/scatter/index.ts src/voronoi/index.ts --format esm,cjs --dts --clean --sourcemap",
     "test": "vitest run",
     "test:quality": "vitest run --config vitest.quality.config.ts",
