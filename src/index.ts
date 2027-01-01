@@ -6,6 +6,8 @@ export {
   createHashSeed,
   hash2D,
   hash2DWithSeed,
+  mixHashCharacter,
+  mixHashNumber,
   normalizeHash,
   registerHashLabel,
   registerHashLabels,
@@ -18,6 +20,7 @@ export type { HashSeed, HashSeedInput } from './hash/types.ts';
 export {
   cardinalFromAngle,
   clamp,
+  degreesToRadians,
   fract,
   lerp,
   smoothstep,
@@ -47,6 +50,11 @@ export type {
   WorldPositionLike,
 } from './position/types.ts';
 export {
+  LATITUDE_MAX,
+  LATITUDE_MIN,
+  LONGITUDE_MAX,
+  LONGITUDE_MIN,
+  LONGITUDE_RANGE,
   snapWorldCoordinate,
   toGps,
   wrapLongitude,
